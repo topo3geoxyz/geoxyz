@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoXYZ — Georreferenciamento e Topografia</title>
+  <meta name="description" content="GeoXYZ: software completo para georreferenciamento, topografia, processamento GNSS, memoriais descritivos e certificação SIGEF/INCRA." />
+  <meta name="theme-color" content="#0b3d2e" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== Cabeçalho ===== -->
+  <header class="header" id="topo">
+    <div class="container header__inner">
+      <a href="#topo" class="logo" aria-label="GeoXYZ — início">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 4v24M4 16h24" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="4" fill="var(--accent)"/>
+        </svg>
+        <span>Geo<strong>XYZ</strong></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#demo">Demonstração</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#planos">Planos</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contato" class="btn btn--primary btn--sm">Teste grátis</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <canvas id="contourCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <span class="badge">Novo · Integração SIGEF 2026</span>
+          <h1>Do campo ao <span class="highlight">memorial descritivo</span> em minutos.</h1>
+          <p class="lead">
+            O <strong>GeoXYZ</strong> é a plataforma completa para georreferenciamento de imóveis rurais
+            e urbanos e levantamentos topográficos: importe dados GNSS e de estação total,
+            processe, desenhe e gere peças técnicas prontas para o INCRA.
+          </p>
+          <div class="hero__cta">
+            <a href="#contato" class="btn btn--primary btn--lg">Começar teste de 15 dias</a>
+            <a href="#demo" class="btn btn--ghost btn--lg">Ver demonstração</a>
+          </div>
+          <ul class="hero__trust">
+            <li>✔ Sem cartão de crédito</li>
+            <li>✔ Suporte por técnicos em agrimensura</li>
+            <li>✔ Funciona offline em campo</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="app-window">
+            <div class="app-window__bar">
+              <span></span><span></span><span></span>
+              <em>GeoXYZ — Fazenda Boa Vista.gxyz</em>
+            </div>
+            <div class="app-window__body">
+              <svg viewBox="0 0 400 260" class="parcel">
+                <defs>
+                  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.06)"/>
+                  </pattern>
+                </defs>
+                <rect width="400" height="260" fill="url(#grid)"/>
+                <path class="parcel__shape" d="M60 200 L90 60 L210 40 L330 80 L350 190 L230 225 Z"/>
+                <g class="parcel__pts">
+                  <circle cx="60" cy="200" r="5"/><circle cx="90" cy="60" r="5"/>
+                  <circle cx="210" cy="40" r="5"/><circle cx="330" cy="80" r="5"/>
+                  <circle cx="350" cy="190" r="5"/><circle cx="230" cy="225" r="5"/>
+                </g>
+                <g class="parcel__labels">
+                  <text x="40" y="218">M-01</text><text x="70" y="52">M-02</text>
+                  <text x="200" y="30">M-03</text><text x="335" y="72">M-04</text>
+                  <text x="355" y="210">V-05</text><text x="220" y="245">V-06</text>
+                </g>
+              </svg>
+              <div class="app-window__panel">
+                <div><small>Área</small><strong>48,7213 ha</strong></div>
+                <div><small>Perímetro</small><strong>2.914,36 m</strong></div>
+                <div><small>Precisão</small><strong class="ok">± 0,021 m</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Números ===== -->
+    <section class="stats">
+      <div class="container stats__grid">
+        <div class="stat"><strong data-count="12000">0</strong><span>+ profissionais ativos</span></div>
+        <div class="stat"><strong data-count="85000">0</strong><span>+ imóveis certificados</span></div>
+        <div class="stat"><strong data-count="27">0</strong><span>estados atendidos</span></div>
+        <div class="stat"><strong data-count="70" data-suffix="%">0</strong><span>menos tempo de escritório</span></div>
+      </div>
+    </section>
+
+    <!-- ===== Recursos ===== -->
+    <section class="section" id="recursos">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow">Recursos</span>
+          <h2>Tudo o que o seu escritório de topografia precisa</h2>
+          <p>Uma única ferramenta, do levantamento à entrega das peças técnicas.</p>
+        </header>
+        <div class="features">
+          <article class="feature">
+            <div class="feature__icon">🛰️</div>
+            <h3>Processamento GNSS</h3>
+            <p>Pós-processamento estático e PPK, integração com IBGE-PPP e rede RBMC. Importação RINEX de qualquer receptor.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">📐</div>
+            <h3>Estação total</h3>
+            <p>Importação de cadernetas, cálculo de poligonais, irradiações e ajustamento por mínimos quadrados.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">🗺️</div>
+            <h3>Georreferenciamento SIGEF</h3>
+            <p>Planilha ODS no padrão INCRA, validação automática de vértices, códigos e sobreposições antes do envio.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">📄</div>
+            <h3>Memorial e planta</h3>
+            <p>Memoriais descritivos, plantas em PDF/DWG e relatórios de precisão gerados com um clique, com seus modelos.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">⛰️</div>
+            <h3>Modelagem de terreno</h3>
+            <p>MDT, curvas de nível, perfis longitudinais, seções transversais e cálculo de volumes de corte e aterro.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">🔄</div>
+            <h3>Sistemas de referência</h3>
+            <p>Conversões SIRGAS 2000, SAD69, WGS84, UTM, LTM e geodésicas, com transformações de datum oficiais do IBGE.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">📱</div>
+            <h3>App de campo offline</h3>
+            <p>Coleta no celular ou coletora, sincronização automática com o escritório quando houver sinal.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">☁️</div>
+            <h3>Nuvem e equipe</h3>
+            <p>Projetos compartilhados, controle de versões, permissões por usuário e backup diário automático.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Demonstração interativa ===== -->
+    <section class="section section--dark" id="demo">
+      <div class="container demo">
+        <div class="demo__text">
+          <span class="eyebrow eyebrow--light">Experimente agora</span>
+          <h2>Conversor Geográfico → UTM (SIRGAS 2000)</h2>
+          <p>
+            Uma pequena amostra do motor geodésico do GeoXYZ, rodando direto no seu navegador.
+            Informe latitude e longitude em graus decimais ou use sua localização.
+          </p>
+          <ul class="checklist">
+            <li>Fuso e hemisfério detectados automaticamente</li>
+            <li>Fator de escala e convergência meridiana</li>
+            <li>Mesmo algoritmo usado no software completo</li>
+          </ul>
+        </div>
+
+        <form class="converter" id="converter" novalidate>
+          <div class="field-row">
+            <label class="field">
+              <span>Latitude (°)</span>
+              <input type="number" step="any" id="lat" value="-15.793889" required />
+            </label>
+            <label class="field">
+              <span>Longitude (°)</span>
+              <input type="number" step="any" id="lon" value="-47.882778" required />
+            </label>
+          </div>
+          <div class="converter__actions">
+            <button type="submit" class="btn btn--primary">Converter</button>
+            <button type="button" class="btn btn--ghost-light" id="geoBtn">📍 Usar minha localização</button>
+          </div>
+          <p class="converter__error" id="convError" role="alert"></p>
+          <dl class="converter__result" id="convResult" aria-live="polite">
+            <div><dt>Fuso</dt><dd id="rZone">—</dd></div>
+            <div><dt>Hemisfério</dt><dd id="rHemi">—</dd></div>
+            <div><dt>E (m)</dt><dd id="rE">—</dd></div>
+            <div><dt>N (m)</dt><dd id="rN">—</dd></div>
+            <div><dt>MC</dt><dd id="rMC">—</dd></div>
+            <div><dt>Fator k</dt><dd id="rK">—</dd></div>
+          </dl>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Como funciona ===== -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow">Como funciona</span>
+          <h2>Seu fluxo de trabalho em 4 passos</h2>
+        </header>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num">1</span>
+            <h3>Colete</h3>
+            <p>Levante os pontos com GNSS ou estação total usando o app de campo GeoXYZ.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">2</span>
+            <h3>Processe</h3>
+            <p>Importe os arquivos brutos, processe as linhas de base e ajuste as observações.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">3</span>
+            <h3>Desenhe</h3>
+            <p>Monte a poligonal, confrontantes e camadas no editor CAD integrado.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">4</span>
+            <h3>Entregue</h3>
+            <p>Exporte memorial, planta, ART e planilha SIGEF validada para o cliente e o INCRA.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Planos ===== -->
+    <section class="section section--alt" id="planos">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow">Planos</span>
+          <h2>Escolha o plano ideal para você</h2>
+          <div class="billing-toggle" role="group" aria-label="Período de cobrança">
+            <button type="button" class="is-active" data-billing="monthly">Mensal</button>
+            <button type="button" data-billing="yearly">Anual <em>-20%</em></button>
+          </div>
+        </header>
+
+        <div class="pricing">
+          <article class="plan">
+            <h3>Essencial</h3>
+            <p class="plan__desc">Para autônomos que estão começando.</p>
+            <p class="plan__price">
+              <span class="currency">R$</span>
+              <span class="amount" data-monthly="149" data-yearly="119">149</span>
+              <span class="period">/mês</span>
+            </p>
+            <p class="plan__billed" data-yearly-note>&nbsp;</p>
+            <ul>
+              <li>1 usuário</li>
+              <li>Topografia e estação total</li>
+              <li>Conversões de coordenadas</li>
+              <li>Memorial descritivo</li>
+              <li>Suporte por e-mail</li>
+            </ul>
+            <a href="#contato" class="btn btn--outline btn--block" data-plan="Essencial">Assinar Essencial</a>
+          </article>
+
+          <article class="plan plan--featured">
+            <span class="plan__tag">Mais vendido</span>
+            <h3>Profissional</h3>
+            <p class="plan__desc">Para quem certifica imóveis no SIGEF.</p>
+            <p class="plan__price">
+              <span class="currency">R$</span>
+              <span class="amount" data-monthly="299" data-yearly="239">299</span>
+              <span class="period">/mês</span>
+            </p>
+            <p class="plan__billed" data-yearly-note>&nbsp;</p>
+            <ul>
+              <li>Até 3 usuários</li>
+              <li>Tudo do Essencial</li>
+              <li>Processamento GNSS e PPK</li>
+              <li>Módulo SIGEF/INCRA completo</li>
+              <li>App de campo offline</li>
+              <li>Suporte por WhatsApp</li>
+            </ul>
+            <a href="#contato" class="btn btn--primary btn--block" data-plan="Profissional">Assinar Profissional</a>
+          </article>
+
+          <article class="plan">
+            <h3>Empresa</h3>
+            <p class="plan__desc">Para escritórios e equipes de campo.</p>
+            <p class="plan__price">
+              <span class="currency">R$</span>
+              <span class="amount" data-monthly="599" data-yearly="479">599</span>
+              <span class="period">/mês</span>
+            </p>
+            <p class="plan__billed" data-yearly-note>&nbsp;</p>
+            <ul>
+              <li>Usuários ilimitados</li>
+              <li>Tudo do Profissional</li>
+              <li>MDT, curvas e volumes</li>
+              <li>Nuvem com controle de versões</li>
+              <li>API e integrações</li>
+              <li>Gerente de conta dedicado</li>
+            </ul>
+            <a href="#contato" class="btn btn--outline btn--block" data-plan="Empresa">Falar com vendas</a>
+          </article>
+        </div>
+        <p class="pricing__note">Valores ilustrativos. Todos os planos incluem atualizações e 15 dias de teste grátis.</p>
+      </div>
+    </section>
+
+    <!-- ===== Depoimentos ===== -->
+    <section class="section">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow">Depoimentos</span>
+          <h2>Quem usa, recomenda</h2>
+        </header>
+        <div class="testimonials" id="testimonials">
+          <div class="testimonials__track">
+            <blockquote class="testimonial">
+              <p>“Reduzi pela metade o tempo para montar processos do SIGEF. A validação antes do envio evita retrabalho.”</p>
+              <footer><strong>Eng. Agrimensor</strong><span>Escritório em Goiás</span></footer>
+            </blockquote>
+            <blockquote class="testimonial">
+              <p>“O app offline mudou nossa rotina em áreas sem sinal. Os dados chegam no escritório sem digitação.”</p>
+              <footer><strong>Técnica em Agrimensura</strong><span>Equipe de campo no Pará</span></footer>
+            </blockquote>
+            <blockquote class="testimonial">
+              <p>“Cálculo de volumes e perfis direto no mesmo software. Não preciso mais exportar para três programas.”</p>
+              <footer><strong>Engenheiro Civil</strong><span>Construtora em Minas Gerais</span></footer>
+            </blockquote>
+          </div>
+          <div class="testimonials__dots" role="tablist" aria-label="Depoimentos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section section--alt" id="faq">
+      <div class="container container--narrow">
+        <header class="section__head">
+          <span class="eyebrow">FAQ</span>
+          <h2>Perguntas frequentes</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary>O GeoXYZ atende à Norma Técnica de Georreferenciamento do INCRA?</summary>
+            <p>Sim. O módulo SIGEF gera a planilha no formato exigido e valida precisões, códigos de vértices e tipos de limite conforme a norma vigente.</p>
+          </details>
+          <details>
+            <summary>Quais receptores GNSS e estações totais são compatíveis?</summary>
+            <p>Qualquer equipamento que exporte RINEX (GNSS) ou arquivos de caderneta em formatos comuns (GSI, RW5, JOB, CSV, TXT). Também há importadores específicos para as principais marcas do mercado.</p>
+          </details>
+          <details>
+            <summary>Preciso de internet para usar?</summary>
+            <p>Não. O software de escritório e o app de campo funcionam offline. A internet é usada apenas para sincronização, atualizações e consultas a serviços como IBGE-PPP.</p>
+          </details>
+          <details>
+            <summary>Posso importar meus projetos antigos?</summary>
+            <p>Sim. Importamos DXF/DWG, SHP, KML/KMZ, CSV e planilhas SIGEF já existentes.</p>
+          </details>
+          <details>
+            <summary>Como funciona o período de teste?</summary>
+            <p>São 15 dias com todos os recursos do plano Profissional, sem necessidade de cartão de crédito. Ao final, escolha o plano que preferir.</p>
+          </details>
+          <details>
+            <summary>Posso cancelar quando quiser?</summary>
+            <p>Sim. Planos mensais podem ser cancelados a qualquer momento, sem multa. Seus dados ficam disponíveis para exportação por 90 dias.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contato / CTA ===== -->
+    <section class="section section--dark" id="contato">
+      <div class="container contact">
+        <div class="contact__text">
+          <span class="eyebrow eyebrow--light">Teste grátis</span>
+          <h2>Comece hoje seus 15 dias de GeoXYZ</h2>
+          <p>Preencha o formulário e nossa equipe envia o acesso e agenda uma demonstração personalizada.</p>
+        </div>
+        <form class="contact__form" id="contactForm" novalidate>
+          <label class="field">
+            <span>Nome completo</span>
+            <input type="text" name="nome" autocomplete="name" required minlength="3" />
+            <small class="field__error"></small>
+          </label>
+          <label class="field">
+            <span>E-mail</span>
+            <input type="email" name="email" autocomplete="email" required />
+            <small class="field__error"></small>
+          </label>
+          <label class="field">
+            <span>WhatsApp</span>
+            <input type="tel" name="telefone" autocomplete="tel" placeholder="(00) 00000-0000" required />
+            <small class="field__error"></small>
+          </label>
+          <label class="field">
+            <span>Plano de interesse</span>
+            <select name="plano" id="planSelect">
+              <option>Profissional</option>
+              <option>Essencial</option>
+              <option>Empresa</option>
+            </select>
+          </label>
+          <label class="field field--full">
+            <span>Mensagem (opcional)</span>
+            <textarea name="mensagem" rows="3"></textarea>
+          </label>
+          <button type="submit" class="btn btn--primary btn--block field--full">Quero testar grátis</button>
+          <p class="contact__success field--full" id="formSuccess" role="status" hidden>
+            ✔ Recebemos seus dados! Em breve entraremos em contato.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a href="#topo" class="logo logo--light"><span>Geo<strong>XYZ</strong></span></a>
+        <p>Georreferenciamento e topografia sem complicação.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Rodapé">
+        <a href="#recursos">Recursos</a>
+        <a href="#planos">Planos</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <p class="footer__copy">© <span id="year"></span> GeoXYZ. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <a href="#topo" class="back-to-top" id="backToTop" aria-label="Voltar ao topo">↑</a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
